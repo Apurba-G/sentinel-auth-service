@@ -1,0 +1,111 @@
+.sentinel-auth-card {
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 36px 32px;
+  background: rgba(30, 41, 59, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  .auth-header {
+    text-align: center;
+    margin-bottom: 24px;
+    .shield-badge { font-size: 36px; margin-bottom: 6px; }
+    h2 { font-size: 24px; font-weight: 700; color: #38bdf8; margin: 0; }
+    .subtitle { font-size: 13px; color: #94a3b8; margin-top: 4px; }
+  }
+
+  .alert-banner {
+    display: flex; gap: 10px; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 18px;
+    &.error-banner { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; }
+  }
+
+  .auth-form {
+    display: flex; flex-direction: column; gap: 16px;
+
+    .form-row {
+      display: flex; gap: 14px;
+      .form-group { flex: 1; }
+    }
+
+    .form-group {
+      display: flex; flex-direction: column; gap: 6px;
+      label { font-size: 12px; font-weight: 500; color: #cbd5e1; }
+      input, select {
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        padding: 10px 12px;
+        color: #fff;
+        font-size: 13px;
+        outline: none;
+        &:focus { border-color: #38bdf8; }
+      }
+    }
+
+    .section-title {
+      font-size: 12px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.5px; color: #38bdf8; margin: 8px 0 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 4px;
+    }
+
+    .dynamic-section, .security-question-section {
+      display: flex; flex-direction: column; gap: 12px;
+      background: rgba(15, 23, 42, 0.3); padding: 12px; border-radius: 8px;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff; font-weight: 600; font-size: 14px; padding: 12px;
+      border: none; border-radius: 8px; cursor: pointer; margin-top: 6px;
+      &:hover:not(:disabled) { opacity: 0.95; }
+      &:disabled { opacity: 0.5; cursor: not-allowed; }
+    }
+  }
+
+  .recovery-modal {
+    display: flex; flex-direction: column; gap: 18px; text-align: center;
+    .modal-header {
+      .icon { font-size: 36px; }
+      h3 { font-size: 20px; color: #f59e0b; margin: 8px 0 4px 0; }
+      .modal-sub { font-size: 13px; color: #94a3b8; }
+    }
+
+    .mnemonic-box {
+      background: rgba(15, 23, 42, 0.8); border: 1px dashed #38bdf8;
+      border-radius: 8px; padding: 16px;
+      .box-label { font-size: 11px; text-transform: uppercase; color: #38bdf8; margin-bottom: 8px; font-weight: 600; }
+      .phrase-text { font-family: monospace; font-size: 15px; color: #e2e8f0; line-height: 1.6; word-spacing: 4px; }
+      .btn-copy {
+        margin-top: 12px; background: rgba(56, 189, 248, 0.15); border: 1px solid #38bdf8;
+        color: #38bdf8; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 12px;
+      }
+      .copied-toast { font-size: 12px; color: #4ade80; margin-top: 6px; }
+    }
+
+    .backup-codes-box {
+      background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px; padding: 14px;
+      .box-label { font-size: 11px; text-transform: uppercase; color: #94a3b8; margin-bottom: 8px; }
+      .codes-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px;
+        .code-badge { background: rgba(255, 255, 255, 0.05); padding: 6px 8px; border-radius: 4px; font-family: monospace; font-size: 12px; }
+      }
+    }
+
+    .btn-confirm-safe {
+      background: #10b981; color: #fff; font-weight: 600; font-size: 14px; padding: 12px;
+      border: none; border-radius: 8px; cursor: pointer;
+      &:hover { background: #059669; }
+    }
+  }
+
+  .auth-footer {
+    text-align: center; margin-top: 20px; font-size: 13px; color: #94a3b8;
+    .signup-link { color: #38bdf8; font-weight: 500; margin-left: 6px; text-decoration: none; }
+  }
+}
