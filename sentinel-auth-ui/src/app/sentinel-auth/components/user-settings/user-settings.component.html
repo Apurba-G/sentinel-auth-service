@@ -1,0 +1,107 @@
+<div class="sentinel-auth-card" sentinelAntiCapture watermarkUser="ACCOUNT_SECURITY">
+  <div class="auth-header">
+    <div class="shield-badge">⚙️</div>
+    <h2>Account Security Center</h2>
+    <p class="subtitle">Self-Service Credentials &amp; Threat Detection</p>
+  </div>
+
+  <div *ngIf="successMessage" class="alert-banner success-banner">
+    <span class="icon">✅</span>
+    <span>{{ successMessage }}</span>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert-banner error-banner">
+    <span class="icon">⚠️</span>
+    <span>{{ errorMessage }}</span>
+  </div>
+
+  <div class="method-selector">
+    <button type="button" class="tab-btn" [class.active]="activeTab === 'PASSWORD'" (click)="setTab('PASSWORD')">
+      Change Password
+    </button>
+    <button type="button" class="tab-btn" [class.active]="activeTab === 'USERNAME'" (click)="setTab('USERNAME')">
+      Change Username
+    </button>
+    <button type="button" class="tab-btn" [class.active]="activeTab === 'CHECK'" (click)="setTab('CHECK')">
+      Check Strength
+    </button>
+  </div>
+
+  <!-- Tab 1: Change Password -->
+  <form *ngIf="activeTab === 'PASSWORD'" (ngSubmit)="onChangePassword()" class="auth-form">
+    <div class="form-group">
+      <label>Current / Temporary Password *</label>
+      <input type="password" [(ngModel)]="passwordForm.currentPassword" name="currentPassword" required />
+    </div>
+
+    <div class="form-group">
+      <label>New Password * (RedisBloom history check active)</label>
+      <input type="password" [(ngModel)]="passwordForm.newPassword" name="newPassword" required />
+    </div>
+
+    <div class="form-group">
+      <label>Confirm New Password *</label>
+      <input type="password" [(ngModel)]="passwordForm.confirmPassword" name="confirmPassword" required />
+    </div>
+
+    <button type="submit" class="btn-submit" [disabled]="isLoading">
+      <span *ngIf="!isLoading">Update Password &amp; Return to Login</span>
+      <span *ngIf="isLoading">Updating...</span>
+    </button>
+  </form>
+
+  <!-- Tab 2: Change Username -->
+  <form *ngIf="activeTab === 'USERNAME'" (ngSubmit)="onChangeUsername()" class="auth-form">
+    <div class="form-group">
+      <label>New Username *</label>
+      <input type="text" [(ngModel)]="usernameForm.newUsername" name="newUsername" placeholder="e.g. sentinel_user" required />
+    </div>
+
+    <div class="form-group">
+      <label>Account Password (Identity Verification) *</label>
+      <input type="password" [(ngModel)]="usernameForm.currentPassword" name="currentPassword" required />
+    </div>
+
+    <button type="submit" class="btn-submit" [disabled]="isLoading">
+      <span *ngIf="!isLoading">Update Username &amp; Return to Login</span>
+      <span *ngIf="isLoading">Updating...</span>
+    </button>
+  </form>
+
+  <!-- Tab 3: Interactive Password Strength & Bloom Checker -->
+  <div *ngIf="activeTab === 'CHECK'" class="check-tab">
+    <div class="form-group">
+      <label>Test Password Candidate</label>
+      <input
+        type="text"
+        [(ngModel)]="testPasswordCandidate"
+        (input)="onAnalyzePassword()"
+        placeholder="Type password to evaluate"
+      />
+    </div>
+
+    <div *ngIf="passwordAnalysis" class="analysis-results">
+      <div class="metric-row">
+        <span>Security Score:</span>
+        <strong>{{ passwordAnalysis.score }} / 100 ({{ passwordAnalysis.rating }})</strong>
+      </div>
+
+      <div class="bloom-status">
+        <div [class.bad]="passwordAnalysis.foundInBreachedList" [class.good]="!passwordAnalysis.foundInBreachedList">
+          {{ passwordAnalysis.foundInBreachedList ? '❌ Found in Breached List' : '✅ Clear of Breached Databases' }}
+        </div>
+        <div [class.bad]="passwordAnalysis.repeatedInHistory" [class.good]="!passwordAnalysis.repeatedInHistory">
+          {{ passwordAnalysis.repeatedInHistory ? '❌ Repeated Previous Password' : '✅ Unique in Account History' }}
+        </div>
+      </div>
+
+      <ul *ngIf="passwordAnalysis.feedback.length > 0" class="feedback-list">
+        <li *ngFor="let tip of passwordAnalysis.feedback">{{ tip }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="auth-footer">
+    <a href="javascript:void(0)" class="signup-link" (click)="logoutToLogin.emit()">&larr; Return to Sign In</a>
+  </div>
+</div>
